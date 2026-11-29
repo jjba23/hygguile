@@ -5,7 +5,7 @@
 #+options: toc:nil
 #+language: en
 
-[[https://jointhefreeworld.org/ggg/dist/scheme-guile.svg]] [[https://jointhefreeworld.org/ggg/dist/gnu-guix.svg]] [[https://img.shields.io/badge/Guile-3.0%2B-4e5d94.svg]] [[https://img.shields.io/badge/Guix-package-6f4e9c.svg]] [[https://img.shields.io/badge/license-MIT-6f9c7a.svg]]
+[[./badges/scheme-guile.svg]] [[./badges/gnu-guix.svg]] [[./badges/guile-3.0+.svg]] [[./badges/guix-package.svg]] [[./badges/license-mit.svg]]
 
 #+attr_html: :width 160 :alt Hygguile logo
 [[file:logo.svg]]
