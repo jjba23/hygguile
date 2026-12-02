@@ -86,5 +86,7 @@ VERITAS_TEST_TYPE=unit VERITAS_RUN_BENCHMARKS=false guile -L ./src -L ./test -c 
 %{_libdir}/guile/3.0/site-ccache/hygguile
 
 %changelog
+* Wed Dec 02 2026 Josep Bigorra <jjbigorra@gmail.com> - 2.8.18
+- Every asset ~dokgen~ writes is copied beside the chapter, so a published API reference no longer 404s on ~dokgen-index.json~ and ~dokgen-mermaid.js~.
 * Wed Dec 02 2026 Josep Bigorra <jjbigorra@gmail.com> - 2.8.17
 - Builds against Guix master at ecbebf72 and the channel that carries jointhefreeworld 2.0.9; nothing else changed.
