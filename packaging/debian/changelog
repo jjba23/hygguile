@@ -1,3 +1,9 @@
+hygguile (2.8.17-1) unstable; urgency=medium
+
+  * Builds against Guix master at ecbebf72 and the channel that carries jointhefreeworld 2.0.9; nothing else changed.
+
+ -- Josep Bigorra <jjbigorra@gmail.com>  Wed, 02 Dec 2026 14:23:48 +0100
+
 hygguile (2.7.4-1) unstable; urgency=medium
 
   * Bump version for container and GNU/Linux packaging improvements.
