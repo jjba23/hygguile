@@ -86,6 +86,8 @@ VERITAS_TEST_TYPE=unit VERITAS_RUN_BENCHMARKS=false guile -L ./src -L ./test -c 
 %{_libdir}/guile/3.0/site-ccache/hygguile
 
 %changelog
+* Thu Dec 03 2026 Josep Bigorra <jjbigorra@gmail.com> - 2.10.0
+- The browser enhancement scripts are TypeScript in src/js and compile with esbuild into the checked-in resources/js; maak embed and maak build compile them first, maak typecheck checks them, and the suite refuses a compiled file that has drifted.
 * Thu Dec 03 2026 Josep Bigorra <jjbigorra@gmail.com> - 2.9.3
 - Finish the move to GitHub: Olive CSS, maak, veritas, guix-jointhefreeworld, WikiMusic, LucidPlan and Byggsteg links now point at GitHub, and the README's keynote and demo films are regenerated so they no longer show the Codeberg hero or the old LGPL badge.
 * Thu Dec 03 2026 Josep Bigorra <jjbigorra@gmail.com> - 2.9.2
