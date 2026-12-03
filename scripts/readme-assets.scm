@@ -21,7 +21,9 @@
 ;; screenshots, and assembles them into assets/readme/hygguile-demo.gif. Which
 ;; sections, and where each frame starts, is read from the page itself at capture
 ;; time, so a card that grows taller moves its own frame instead of leaving the
-;; demo pointing at the wrong paragraph.
+;; demo pointing at the wrong paragraph.  `HYGGUILE_DEMO_URL` points it at
+;; another copy, such as a local server over `dist/`, so the demo can be
+;; regenerated before the site is deployed.
 ;;
 ;; Three things it needs: a Chrome or Chromium ($CHROME_BIN points at one kept
 ;; elsewhere), ImageMagick's `convert' and `gifsicle', all on $PATH. It is not
@@ -38,7 +40,8 @@
 ;; ===== what gets generated =====
 
 (define site
-  "https://hygguile.jointhefreeworld.org")
+  (or (getenv "HYGGUILE_DEMO_URL")
+      "https://hygguile.jointhefreeworld.org"))
 
 ;; The one stylesheet the deployed page links rather than inlines, fetched beside
 ;; it so the copy this script screenshots is the page as it is served.

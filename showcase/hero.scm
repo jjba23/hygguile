@@ -19,7 +19,7 @@
   '(("Guile Scheme" . "https://www.gnu.org/software/guile/")
     ("S-expressions" . "https://en.wikipedia.org/wiki/S-expression")
     ("SXML" . "https://en.wikipedia.org/wiki/SXML")
-    ("Olive CSS" . "https://codeberg.org/jjba23/olive-css")
+    ("Olive CSS" . "https://github.com/jjba23/olive-css")
     ("Tailwind" . "https://tailwindcss.com/")
     ("CSS" . "https://developer.mozilla.org/en-US/docs/Web/CSS")
     ("HTML" . "https://developer.mozilla.org/en-US/docs/Web/HTML")

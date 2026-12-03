@@ -16,7 +16,7 @@
 *Cozy and professional user-interfaces for everyone.*
 #+end_quote
 
-Hygguile is a **batteries-included UI framework for Guile Scheme**. You write pages as S-expressions (SXML); Hygguile renders complete, accessible HTML on the server and enhances it in the browser only where that helps. It is built on [[https://codeberg.org/jjba23/olive-css][Olive CSS]] and ships the components, design tokens, styles and small progressive-enhancement scripts you need to build a real interface.
+Hygguile is a **batteries-included UI framework for Guile Scheme**. You write pages as S-expressions (SXML); Hygguile renders complete, accessible HTML on the server and enhances it in the browser only where that helps. It is built on [[https://github.com/jjba23/olive-css][Olive CSS]] and ships the components, design tokens, styles and small progressive-enhancement scripts you need to build a real interface.
 
 **If you want server-rendered web UIs in Guile Scheme -- HTML that works without JavaScript and looks good out of the box -- Hygguile is for you.**
 
@@ -112,7 +112,7 @@ The [[https://hygguile.jointhefreeworld.org/][showcase]] is the kitchen sink: ev
 The jointhefreeworld channel carries ~guile-hygguile~ at 2.7.4, so a checkout of the channel is enough — no package definition to write:
 
 #+begin_src shell
-git clone https://codeberg.org/jjba23/guix-jointhefreeworld.git
+git clone https://github.com/jjba23/guix-jointhefreeworld.git
 guix install -L ./guix-jointhefreeworld guile-hygguile
 #+end_src
 
@@ -1362,11 +1362,11 @@ The showcase currently passes with 514 text elements checked in each theme and z
 :CUSTOM_ID: development-and-contributing
 :END:
 
-The repository is driven by [[https://codeberg.org/jjba23/maak][maak]]. ~maak --list~ prints the tasks; the ones worth knowing:
+The repository is driven by [[https://github.com/jjba23/maak][maak]]. ~maak --list~ prints the tasks; the ones worth knowing:
 
 | task                         | what it does                                                                                                                                         |
 |------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------|
-| ~maak test~                  | runs the [[https://codeberg.org/jjba23/guile-veritas][veritas]] unit suite (component SXML shapes, the abstraction helpers, the serializer)                                                         |
+| ~maak test~                  | runs the [[https://github.com/jjba23/veritas][veritas]] unit suite (component SXML shapes, the abstraction helpers, the serializer)                                                         |
 | ~maak build~                 | renders ~showcase.scm~ and ~examples/minimal.scm~ into ~dist/~, prunes ~olive.min.css~ to the classes those pages carry, then runs the contrast gate |
 | ~maak contrast~              | re-checks every text pair on the built pages in every theme and exits non-zero when one is below WCAG AA (needs a Chrome or Chromium binary)         |
 | ~maak example~               | renders ~examples/minimal.scm~ into ~dist/example.html~ on its own                                                                                   |
@@ -1408,7 +1408,7 @@ Each copy is found by a regular expression and only the version inside the match
 :CUSTOM_ID: readme-assets
 :END:
 
-The images in this document come from sources in the repository. ~maak logo~ renders ~assets/hygguile-logo.svg~, the hand-drawn mark, to the PNG beside it, so a chat client and a page show the same file. The hero film, ~assets/readme/hygguile-keynote.gif~, is recorded by ~scripts/keynote/record.js~, which screenshots the built showcase, stages the stills on a title-card canvas, and encodes them with ~ffmpeg~ and ~gifsicle~; ~scripts/keynote/README.md~ has the flags. ~maak gif~ still builds the older frame-by-frame demo, ~assets/readme/hygguile-demo.gif~, by fetching the deployed showcase at [[https://hygguile.jointhefreeworld.org/][hygguile.jointhefreeworld.org]] once, opening it in both themes, and assembling seven frames. ~scripts/readme-assets.scm~ is the tool behind the logo and the demo; it wants a browser, ImageMagick's ~convert~ and ~gifsicle~ on ~$PATH~. None of these tasks is part of ~maak build~, because a README that lags a commit is not an emergency and a build that needs a network is not a build.
+The images in this document come from sources in the repository. ~maak logo~ renders ~assets/hygguile-logo.svg~, the hand-drawn mark, to the PNG beside it, so a chat client and a page show the same file. The hero film, ~assets/readme/hygguile-keynote.gif~, is recorded by ~scripts/keynote/record.js~, which screenshots the built showcase, stages the stills on a title-card canvas, and encodes them with ~ffmpeg~ and ~gifsicle~; ~scripts/keynote/README.md~ has the flags. ~maak gif~ still builds the older frame-by-frame demo, ~assets/readme/hygguile-demo.gif~, by fetching the deployed showcase at [[https://hygguile.jointhefreeworld.org/][hygguile.jointhefreeworld.org]] once (or the copy ~HYGGUILE_DEMO_URL~ names, such as a local server over ~dist/~), opening it in both themes, and assembling seven frames. ~scripts/readme-assets.scm~ is the tool behind the logo and the demo; it wants a browser, ImageMagick's ~convert~ and ~gifsicle~ on ~$PATH~. None of these tasks is part of ~maak build~, because a README that lags a commit is not an emergency and a build that needs a network is not a build.
 
 ----------------
 
@@ -1469,9 +1469,9 @@ maak docs       # regenerate the API reference
 :CUSTOM_ID: projects-that-use-hygguile
 :END:
 
-- WikiMusic :: https://codeberg.org/jjba23/wikimusic
-- LucidPlan :: https://codeberg.org/jjba23/lucidplan
-- Byggsteg :: https://codeberg.org/jjba23/byggsteg
+- WikiMusic :: https://github.com/jjba23/wikimusic
+- LucidPlan :: https://github.com/jjba23/lucidplan
+- Byggsteg :: https://github.com/jjba23/byggsteg
 
 --------------
 
