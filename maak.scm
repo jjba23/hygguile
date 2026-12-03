@@ -6,11 +6,11 @@
 (define-module (maak)
   #:export (agents build build-and-serve compile container-build 
             container-run contrast default deploy dev diagrams docs embed 
-            example example-server fetch-skill fmt gif hot-reload hr 
+            example example-server fetch-skill fmt gif hot-reload hr js
             kill-server logo olive-css package-docker pinned-shell 
             readme-assets render-pages repl serve slurp test 
-            test-build-and-serve validate version version-check sync-version 
-            release)
+            test-build-and-serve typecheck validate version version-check
+            sync-version release)
   #:declarative? #t
   #:use-module (ice-9 regex)
   #:use-module (ice-9 textual-ports)
@@ -290,8 +290,41 @@ asks for verbose output the way it always did."
   (pinned-shell (list "guile" "-L" "./src"
                       "-c" "'((@ (ares server) run-nrepl-server))'")))
 
+(define (js)
+  "Compile the browser scripts from TypeScript into the JavaScript pages embed.
+
+The sources live in `src/js'.  The compiled files are `resources/js/*.js', and
+they are checked in: a checkout that never runs this task still has every script
+the pages carry.  `maak embed' runs this first, and the suite refuses a compiled
+file that does not match its source."
+  (let ((sources (scandir "src/js"
+                          (lambda (name)
+                            (and (string-suffix? ".ts" name)
+                                 (not (string-suffix? ".d.ts" name)))))))
+    (when (null? sources)
+      (task-error "js: no TypeScript sources in src/js"
+                  #:hint "The browser scripts live there; a build without them is a mistake."))
+    (pinned-shell
+     (append (list "esbuild")
+             (map (lambda (name) (string-append "src/js/" name)) sources)
+             (list "--target=es2023"
+                   "--tsconfig=tsconfig.build.json"
+                   "--legal-comments=inline"
+                   "--outdir=resources/js"
+                   "--log-level=warning"))
+     #:verbose? #t)))
+
+(define (typecheck)
+  "Type-check the TypeScript sources against `tsconfig.json'.
+
+This needs a `tsc' on $PATH.  It is a development check rather than part of
+`build', so a clone that only wants to render the pages never installs one."
+  (run (list "tsc" "--noEmit" "-p" "tsconfig.json")
+       #:verbose? #t))
+
 (define (embed)
-  "Embed static assets into Scheme code."
+  "Compile the browser scripts, then embed every static asset into Scheme code."
+  (js)
   (pinned-shell (list "guile" "-L" "./src" "./scripts/embedder.scm")))
 
 ;;; The Olive CSS release this project is painted with.  The stylesheet is
@@ -359,8 +392,8 @@ beside the page that points at them."
 (define (deploy)
   "Generate documentation for the project and publish to web directory."
   (fmt)
+  ;; `build' compiles the browser scripts and embeds them, then renders.
   (build)
-  (embed)
   (docs)
   (delete-file-recursively deploy-dir)
   (mv "dist" deploy-dir)
@@ -376,6 +409,8 @@ beside the page that points at them."
 `build' renders this page too, next to the showcase; reach for this one
 when you are working on the example and want to re-render just it."
   (mkdir-p "dist")
+  ;; The page reads the embedded scripts, so compile and embed them first.
+  (embed)
   (pinned-shell (list "guile" "-L" "./src" "examples/minimal.scm"))
   ;; The sheet is pruned from the page rather than copied from the last build,
   ;; so a class this page computes in Scheme or adds from a script is kept.
@@ -411,6 +446,8 @@ so the example can find resources/css/olive.min.css."
 (define (render-pages)
   "Render every page of the site into dist/, then prune their stylesheet."
   (remkdir-p "dist")
+  ;; The pages read the embedded scripts, so compile and embed them first.
+  (embed)
   ;; the showcase's sections live in (showcase ...) modules beside its entry
   ;; script, so the repository root joins the load path
   (pinned-shell (list "guile" "-L" "./src" "-L" "." "showcase.scm"))

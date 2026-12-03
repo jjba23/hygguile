@@ -267,7 +267,8 @@ A complete, commented version of that page is ~examples/minimal.scm~, and ~maak 
 
 - ~src/hygguile/components/~ :: one module per family of components (~button~, ~input~, ~card~, ~navigation~, ...). Every procedure documents each key argument in its docstring, and those docstrings are what the API reference is generated from.
 - ~resources/css/hygguile-extras.css~ :: the components that need structure rather than a single utility: ~<progress>~, ~<details>~, the CSS-only tabs, the switch, the modal, the tooltip. Embedded into Scheme by ~maak embed~.
-- ~resources/js/~ :: the small enhancement scripts (theme memory, carousel paging, fly-out menus, notifications, copy buttons, the tray controls, the code-specimen fold), embedded the same way.
+- ~src/js/~ :: the browser enhancement scripts, written in TypeScript: theme memory, carousel paging, fly-out menus, notifications, copy buttons, the tray controls, the code-specimen fold, form validation.
+- ~resources/js/~ :: the JavaScript ~maak js~ compiles from ~src/js/~ with ~esbuild~; ~maak embed~ inlines it into Scheme. Edit the TypeScript, not these.
 - ~olive.min.css~ :: the utility-class framework hygguile is built on, whole. Ship it as its own cacheable file instead of inlining it, or serve your own optimized Olive build.
 - ~olive.showcase.min.css~ :: the same framework, pruned to the classes the two demo pages actually render. ~maak render-pages~ renders the pages and then prunes ~dist/olive.min.css~ from them -- a class bound to a variable or built by a script is in the page, not in the source -- and keeps this checked-in copy in step. The two pages that demonstrate hygguile carry tens of kilobytes of rules rather than nine megabytes.
 - ~showcase.scm~ :: the kitchen sink, and the best place to see a component in a realistic layout. The page itself lives in the ~showcase/~ modules beside it: one file per shelf (~foundations~, ~layout~, ~controls~, ~data~, ~media~, ~navigation~, ~application~, ~overview~), with ~entries.scm~ holding the spine and ~page.scm~ the hero and the tray.
@@ -1372,7 +1373,9 @@ The repository is driven by [[https://github.com/jjba23/maak][maak]]. ~maak --li
 | ~maak example~               | renders ~examples/minimal.scm~ into ~dist/example.html~ on its own                                                                                   |
 | ~maak example-server~        | runs ~examples/sortable-table.scm~ on port 8095: the server half of the sorting contract, so you can click a header and watch the URL                |
 | ~maak serve~                 | serves ~dist/~ on port 50054 with ~darkhttpd~                                                                                                        |
-| ~maak embed~                 | re-embeds ~resources/~ into ~src/hygguile/embed/~ (run it after touching any CSS or JavaScript)                                                      |
+| ~maak embed~                 | compiles ~src/js/*.ts~ and re-embeds ~resources/~ into ~src/hygguile/embed/~ (run it after touching any CSS or browser script)                      |
+| ~maak js~                    | compiles ~src/js/*.ts~ to ~resources/js/*.js~ with ~esbuild~; ~maak embed~ runs it first                                                             |
+| ~maak typecheck~             | type-checks the browser scripts with ~tsc --noEmit~ (needs a ~tsc~ on ~$PATH~; the build itself only needs ~esbuild~)                                |
 | ~maak docs~                  | regenerates the API reference into ~doc/api-dist~ with ~dokgen~ and ~texi2any~                                                                       |
 | ~maak fmt~                   | formats every ~.scm~ file with ~guix style~                                                                                                          |
 | ~maak validate~              | ~fmt~, ~compile~ and ~test~ in one go                                                                                                                |
@@ -1444,7 +1447,7 @@ maak docs       # regenerate the API reference
 
 - Run ~maak fmt~ before committing; the project is formatted with ~guix style~.
 - Add or update a unit spec in ~test/veritas/unit/~ when you change a component.
-- If you touch CSS or JavaScript, run ~maak embed~ so the Scheme-embedded copies stay in step.
+- If you touch CSS or a browser script, edit ~resources/css/~ or ~src/js/*.ts~ and run ~maak embed~: it compiles the TypeScript, then keeps the Scheme-embedded copies in step. ~maak typecheck~ checks the types when a ~tsc~ is on ~$PATH~.
 - Keep docstrings in Texinfo: escape literal ~@~ as ~@@~ inside examples.
 - For a large change, open an issue first so we can agree on the shape.
 

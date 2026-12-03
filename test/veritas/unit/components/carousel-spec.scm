@@ -13,6 +13,7 @@
   #:use-module (veritas veritas)
   #:use-module (srfi srfi-1)
   #:use-module (ice-9 regex)
+  #:use-module (ice-9 string-fun)
   #:use-module (hygguile components carousel)
   #:use-module (hygguile embed css)
   #:use-module (hygguile embed js)
@@ -190,9 +191,14 @@ elements it holds."
               'onclick))
 
 (define (paging-script)
-  "The paging script, as it ships inside the library."
-  (car (filter string?
-               (cdr (car (carousel-button-js))))))
+  "The paging script, as it ships inside the library.
+
+The compiled source is JavaScript from esbuild, which writes double quotes; the
+contract this suite checks is the names and the expressions, so the quote style
+is normalised before it is read."
+  (string-replace-substring
+   (car (filter string? (cdr (car (carousel-button-js)))))
+   "\"" "'"))
 
 (define (extras-stylesheet)
   "The framework's companion stylesheet, as it ships inside the library."

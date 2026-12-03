@@ -54,6 +54,9 @@
   (format #f "~a"
           (car x)))
 
+;; `maak js' compiles the TypeScript sources in `src/js' into this directory;
+;; the embedder reads the compiled JavaScript, which is checked in beside the
+;; rest of the resources.
 (define js-dir
   "./resources/js")
 

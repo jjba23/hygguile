@@ -101,6 +101,9 @@ projects are installed under share/olive-css/resources/css.")
                           ;; `maak olive-css' prunes the sheet the showcase and
                           ;; the example read with this library.
                           guile-olive-css
+                          ;; `maak js' compiles the browser scripts from
+                          ;; TypeScript to the JavaScript the embedder reads.
+                          esbuild
                           (specification->package "texinfo")
                           guile-ares-rs
                           guile-uuid
