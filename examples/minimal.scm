@@ -44,7 +44,7 @@
                  " in a real "
                  "browser, or follow "
                  (a "this link"
-                    #:href "https://codeberg.org/jjba23/hygguile")
+                    #:href "https://github.com/jjba23/hygguile")
                  "."))
         (p (list "Rendered "
                  (time "11 October 2026"

@@ -34,8 +34,8 @@
                                                   items-center))))
                       ,(em "source:"
                            #:size '(text-md))
-                      ,(a "codeberg.org/jjba23/hygguile"
-                          #:href "https://codeberg.org/jjba23/hygguile"
+                      ,(a "github.com/jjba23/hygguile"
+                          #:href "https://github.com/jjba23/hygguile"
                           #:size '(text-md)
                           #:weight '(font-medium)))
                  (div (@ (class ,(mk-class '(flex flex-row flex-wrap gap-2

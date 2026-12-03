@@ -20,7 +20,7 @@ Hygguile is a **batteries-included UI framework for Guile Scheme**. You write pa
 
 **If you want server-rendered web UIs in Guile Scheme -- HTML that works without JavaScript and looks good out of the box -- Hygguile is for you.**
 
-New here? Jump to [[#quickstart][Quickstart]], browse the [[https://hygguile.jointhefreeworld.org/][showcase]], or [[https://codeberg.org/jjba23/hygguile/issues][open an issue]] with a question. There are no silly questions, and every contribution -- a typo fix, a bug report, a component idea -- is welcome.
+New here? Jump to [[#quickstart][Quickstart]], browse the [[https://hygguile.jointhefreeworld.org/][showcase]], or [[https://github.com/jjba23/hygguile/issues][open an issue]] with a question. There are no silly questions, and every contribution -- a typo fix, a bug report, a component idea -- is welcome.
 
 #+attr_html: :width 100%
 #+caption: A short film of the deployed [[https://hygguile.jointhefreeworld.org/][showcase]]: the component shelf, both themes, the phone layout, and the same page written as an S-expression.
@@ -183,7 +183,7 @@ The short path from nothing to a page you can open in a browser. Only the instal
 :END:
 
 #+begin_src sh
-git clone https://codeberg.org/jjba23/hygguile.git
+git clone https://github.com/jjba23/hygguile.git
 cd hygguile
 mkdir -p dist
 guix shell -m manifest.scm -- guile -L ./src examples/minimal.scm
@@ -257,7 +257,7 @@ Serve that directory with any static file server (~python3 -m http.server~, ~dar
 A complete, commented version of that page is ~examples/minimal.scm~, and ~maak example~ renders it to ~dist/example.html~.
 
 #+begin_export html
-<img width="256px" src="https://codeberg.org/jjba23/hygguile/raw/branch/trunk/assets/hygguile-logo.png"/>
+<img width="256px" src="https://raw.githubusercontent.com/jjba23/hygguile/trunk/assets/hygguile-logo.png"/>
 #+end_export
 
 ** 3. Where things are
@@ -356,7 +356,7 @@ Alternatively, you can install it by downloading the source code files and addin
      (origin
        (method git-fetch)
        (uri (git-reference
-             (url "https://codeberg.org/jjba23/hygguile.git")
+             (url "https://github.com/jjba23/hygguile.git")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
@@ -366,7 +366,7 @@ Alternatively, you can install it by downloading the source code files and addin
     (arguments
      (list
       #:source-directory "src"))
-    (home-page "https://codeberg.org/jjba23/hygguile")
+    (home-page "https://github.com/jjba23/hygguile")
     (synopsis "Web UI component library for Guile Scheme projects")
     (description
      "......")
@@ -1424,7 +1424,7 @@ Contributions are warmly welcome -- code, documentation, bug reports, design fee
 :CUSTOM_ID: ways-to-help
 :END:
 
-- **Report a bug.** Open an issue on [[https://codeberg.org/jjba23/hygguile/issues][Codeberg]] with a small reproducer: the component call, the expected output and the actual output.
+- **Report a bug.** Open an issue on [[https://github.com/jjba23/hygguile/issues][GitHub]] with a small reproducer: the component call, the expected output and the actual output.
 - **Improve the docs.** If a docstring, a guide or a showcase section confused you, that is a bug. Send a patch.
 - **Add or refine a component.** Start with an issue describing the use case; keep the markup native and the JavaScript optional.
 - **Improve accessibility.** Contrast, focus order, labels, roles and keyboard behaviour are first-class concerns here.

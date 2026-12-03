@@ -63,7 +63,7 @@ ENV LANG=C.UTF-8 \
 
 LABEL org.opencontainers.image.title="hygguile" \
       org.opencontainers.image.description="Accessible server-rendered UI components for Guile Scheme" \
-      org.opencontainers.image.url="https://codeberg.org/jjba23/hygguile" \
+      org.opencontainers.image.url="https://github.com/jjba23/hygguile" \
       org.opencontainers.image.licenses="MIT" \
       org.opencontainers.image.version="${VERSION}"
 

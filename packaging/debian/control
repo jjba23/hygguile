@@ -14,9 +14,9 @@ Build-Depends:
  guile-uuid,
  veritas
 Standards-Version: 4.6.2
-Homepage: https://codeberg.org/jjba23/hygguile
-Vcs-Git: https://codeberg.org/jjba23/hygguile.git
-Vcs-Browser: https://codeberg.org/jjba23/hygguile
+Homepage: https://github.com/jjba23/hygguile
+Vcs-Git: https://github.com/jjba23/hygguile.git
+Vcs-Browser: https://github.com/jjba23/hygguile
 Rules-Requires-Root: no
 
 Package: hygguile

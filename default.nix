@@ -52,7 +52,7 @@ stdenv.mkDerivation {
 
   meta = with lib; {
     description = "Web UI component library for GNU Guile";
-    homepage = "https://codeberg.org/jjba23/hygguile";
+    homepage = "https://github.com/jjba23/hygguile";
     license = licenses.mit;
     platforms = guile.meta.platforms;
   };

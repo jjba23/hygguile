@@ -24,7 +24,7 @@ Version:        2.7.6
 Release:        0
 Summary:        Accessible server-rendered UI components for Guile Scheme
 License:        MIT
-URL:            https://codeberg.org/jjba23/hygguile
+URL:            https://github.com/jjba23/hygguile
 Source0:        %{name}-%{version}.tar.gz
 BuildRequires:  pkgconfig(guile-3.0)
 BuildRequires:  guile-lib

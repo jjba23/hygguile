@@ -9,7 +9,7 @@ pkgver=2.7.4
 pkgrel=1
 pkgdesc="Accessible server-rendered UI components for Guile Scheme"
 arch=('any')
-url="https://codeberg.org/jjba23/hygguile"
+url="https://github.com/jjba23/hygguile"
 license=('MIT')
 
 depends=(

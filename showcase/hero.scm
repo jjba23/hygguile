@@ -65,8 +65,8 @@
                #:size '(text-4xl sm:text-5xl))
           ,(sub-h3 "cozy and professional user-interfaces for everyone"))
      (div (@ (class ,(mk-class '(flex flex-row flex-wrap gap-3))))
-          ,(a "Source on Codeberg"
-              #:href "https://codeberg.org/jjba23/hygguile"
+          ,(a "Source on GitHub"
+              #:href "https://github.com/jjba23/hygguile"
               #:size '(text-md)
               #:weight '(font-medium)
               #:extra-classes '(no-underline rounded-lg
