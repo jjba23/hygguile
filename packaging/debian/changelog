@@ -1,3 +1,9 @@
+hygguile (2.9.3-1) unstable; urgency=medium
+
+  * Finish the move to GitHub: Olive CSS, maak, veritas, guix-jointhefreeworld, WikiMusic, LucidPlan and Byggsteg links now point at GitHub, and the README's keynote and demo films are regenerated so they no longer show the Codeberg hero or the old LGPL badge.
+
+ -- Josep Bigorra <jjbigorra@gmail.com>  Thu, 03 Dec 2026 11:35:06 +0100
+
 hygguile (2.9.2-1) unstable; urgency=medium
 
   * Point every hygguile reference -- clone command, issues, raw assets, Guix snippet, packaging metadata, Docker label, Nix homepage and the showcase's own links -- at github.com/jjba23/hygguile; other projects' Codeberg links stay put.
