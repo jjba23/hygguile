@@ -86,6 +86,8 @@ VERITAS_TEST_TYPE=unit VERITAS_RUN_BENCHMARKS=false guile -L ./src -L ./test -c 
 %{_libdir}/guile/3.0/site-ccache/hygguile
 
 %changelog
+* Thu Dec 03 2026 Josep Bigorra <jjbigorra@gmail.com> - 2.9.2
+- Point every hygguile reference -- clone command, issues, raw assets, Guix snippet, packaging metadata, Docker label, Nix homepage and the showcase's own links -- at github.com/jjba23/hygguile; other projects' Codeberg links stay put.
 * Thu Dec 03 2026 Josep Bigorra <jjbigorra@gmail.com> - 2.9.1
 - Prune the demo stylesheet from the pages that render, so the hero, cards, buttons, palette and focus states keep their rules; fail the build when a class the full Olive sheet defines is dropped.
 * Thu Dec 03 2026 Josep Bigorra <jjbigorra@gmail.com> - 2.9.0
