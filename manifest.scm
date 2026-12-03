@@ -56,12 +56,12 @@ concurrently by default.")
     (license license:expat)))
 
 ;; The showcase and the example are painted with a pruned Olive CSS sheet, so
-;; the framework's library is a build input: `maak olive-css' runs the pruner
-;; from `resources/olive-css/prune.scm'.  The package is defined here rather
-;; than taken from the pinned channel, whose guile-olive-css is 2.0.12: that
-;; release cannot read the classes the components write, which are the quoted
-;; lists `mk-class' takes, and the `scheme' mode that reads them arrived in
-;; 2.3.0.
+;; the framework's library is a build input: `maak render-pages' runs the pruner
+;; from `resources/olive-css/prune.scm' over the pages it just rendered.  The
+;; package is defined here rather than taken from the pinned channel, whose
+;; guile-olive-css is 2.0.12: the stylesheet the components are written against
+;; is the one this release (2.3.0) ships, and the pruner that reads the pages is
+;; that same release's.
 (define-public guile-olive-css
   (package
     (name "guile-olive-css")

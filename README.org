@@ -269,7 +269,7 @@ A complete, commented version of that page is ~examples/minimal.scm~, and ~maak 
 - ~resources/css/hygguile-extras.css~ :: the components that need structure rather than a single utility: ~<progress>~, ~<details>~, the CSS-only tabs, the switch, the modal, the tooltip. Embedded into Scheme by ~maak embed~.
 - ~resources/js/~ :: the small enhancement scripts (theme memory, carousel paging, fly-out menus, notifications, copy buttons, the tray controls, the code-specimen fold), embedded the same way.
 - ~olive.min.css~ :: the utility-class framework hygguile is built on, whole. Ship it as its own cacheable file instead of inlining it, or serve your own optimized Olive build.
-- ~olive.showcase.min.css~ :: the same framework, pruned by ~maak olive-css~ to the classes ~src~, ~showcase~ and ~examples~ name. It is what the showcase and the onboarding example read: the two pages that demonstrate hygguile carry a few kilobytes of rules rather than four megabytes.
+- ~olive.showcase.min.css~ :: the same framework, pruned to the classes the two demo pages actually render. ~maak render-pages~ renders the pages and then prunes ~dist/olive.min.css~ from them -- a class bound to a variable or built by a script is in the page, not in the source -- and keeps this checked-in copy in step. The two pages that demonstrate hygguile carry tens of kilobytes of rules rather than nine megabytes.
 - ~showcase.scm~ :: the kitchen sink, and the best place to see a component in a realistic layout. The page itself lives in the ~showcase/~ modules beside it: one file per shelf (~foundations~, ~layout~, ~controls~, ~data~, ~media~, ~navigation~, ~application~, ~overview~), with ~entries.scm~ holding the spine and ~page.scm~ the hero and the tray.
 
 ** 4. Where to look next
@@ -297,7 +297,7 @@ Hygguile is packaged for Guix as ~guile-hygguile~. Guix is the recommended way t
 
 - **Guile 3.0 or newer.** The project is developed and tested with Guile 3.0.11.
 - **~guile-uuid~.** Hygguile uses UUIDs for generated element ids; the Guix package and the project manifest provide it.
-- **~olive.min.css~.** Ship it next to your page, or serve your own optimized Olive build. Hygguile does not inline it, and this repository's own two pages are served the pruned copy beside it, ~olive.showcase.min.css~, which ~maak olive-css~ regenerates.
+- **~olive.min.css~.** Ship it next to your page, or serve your own optimized Olive build. Hygguile does not inline it; this repository's own two pages are served ~dist/olive.min.css~, pruned from the rendered pages by ~maak render-pages~ (the checked-in ~olive.showcase.min.css~ is the same sheet, kept for the quickstart).
 - **A static file server.** Any server works: ~darkhttpd~, ~python3 -m http.server~, Caddy, nginx, ...
 - **Optional, for development:** ~maak~, ~watchexec~, a Chrome/Chromium binary for the contrast gate, and ~guix~ for the reproducible environment.
 
@@ -1367,7 +1367,7 @@ The repository is driven by [[https://codeberg.org/jjba23/maak][maak]]. ~maak --
 | task                         | what it does                                                                                                                                         |
 |------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------|
 | ~maak test~                  | runs the [[https://codeberg.org/jjba23/guile-veritas][veritas]] unit suite (component SXML shapes, the abstraction helpers, the serializer)                                                         |
-| ~maak build~                 | renders ~showcase.scm~ and ~examples/minimal.scm~ into ~dist/~ next to a copy of ~olive.min.css~ (it recreates ~dist/~), then runs the contrast gate |
+| ~maak build~                 | renders ~showcase.scm~ and ~examples/minimal.scm~ into ~dist/~, prunes ~olive.min.css~ to the classes those pages carry, then runs the contrast gate |
 | ~maak contrast~              | re-checks every text pair on the built pages in every theme and exits non-zero when one is below WCAG AA (needs a Chrome or Chromium binary)         |
 | ~maak example~               | renders ~examples/minimal.scm~ into ~dist/example.html~ on its own                                                                                   |
 | ~maak example-server~        | runs ~examples/sortable-table.scm~ on port 8095: the server half of the sorting contract, so you can click a header and watch the URL                |

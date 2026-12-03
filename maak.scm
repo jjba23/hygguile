@@ -307,20 +307,15 @@ asks for verbose output the way it always did."
      olive-css-version))
 
 (define (olive-css)
-  "Fetch the Olive CSS release, and prune the sheet the two pages read.
+  "Fetch the Olive CSS release this project is painted with.
 
-One step, no configuration.  `resources/css/olive.min.css' arrives whole: it is
-the framework's own file, and a project that uses hygguile copies it and serves
-its own optimized build of it.  The copy the showcase and the example link is
-pruned here to the classes `src', `showcase' and `examples' name -- the
-components' SXML and the quoted lists they hand to `mk-class' -- and it is what
-`render-pages' puts beside them: kilobytes rather than four megabytes."
-  (let ((full "/tmp/hygguile.olive.full.css"))
-    (curl-download (olive-css-stylesheet) #:output full)
-    (cp full "resources/css/olive.min.css" #:force? #t #:verbose? #t)
-    (pinned-shell (list "guile" "-L" "./src"
-                        "resources/olive-css/prune.scm")
-                  #:verbose? #t)))
+`resources/css/olive.min.css' arrives whole: it is the framework's own file,
+and a project that uses hygguile copies it and serves its own optimized build of
+it.  The copy the showcase and the example link is pruned from the pages they
+render, not from the source that writes them, because a class can be bound to a
+variable, built with `format' or added by a script.  `render-pages' renders the
+two pages and then runs `resources/olive-css/prune.scm' over `dist'."
+  (curl-download (olive-css-stylesheet) #:output "resources/css/olive.min.css"))
 
 (define (docs)
   "Generate technical API documentation for Hygguile, and render it as HTML.
@@ -381,10 +376,12 @@ beside the page that points at them."
 `build' renders this page too, next to the showcase; reach for this one
 when you are working on the example and want to re-render just it."
   (mkdir-p "dist")
-  ;; The copy the pages read is the pruned one `maak olive-css' writes.
-  (cp "resources/css/olive.showcase.min.css" "dist/olive.min.css"
-      #:force? #t #:verbose? #t)
-  (pinned-shell (list "guile" "-L" "./src" "examples/minimal.scm")))
+  (pinned-shell (list "guile" "-L" "./src" "examples/minimal.scm"))
+  ;; The sheet is pruned from the page rather than copied from the last build,
+  ;; so a class this page computes in Scheme or adds from a script is kept.
+  (pinned-shell (list "guile" "-L" "./src"
+                      "resources/olive-css/prune.scm")
+                #:verbose? #t))
 
 (define (example-server)
   "Serve the server-driven sortable table example on port 8095.
@@ -412,15 +409,21 @@ so the example can find resources/css/olive.min.css."
   (run (list "darkhttpd" "./dist" "--port" (~ "~a" http-port))))
 
 (define (render-pages)
-  "Render every page of the site into dist/."
+  "Render every page of the site into dist/, then prune their stylesheet."
   (remkdir-p "dist")
-  ;; The copy the pages read is the pruned one `maak olive-css' writes.
-  (cp "resources/css/olive.showcase.min.css" "dist/olive.min.css"
-      #:force? #t #:verbose? #t)
   ;; the showcase's sections live in (showcase ...) modules beside its entry
   ;; script, so the repository root joins the load path
   (pinned-shell (list "guile" "-L" "./src" "-L" "." "showcase.scm"))
-  (pinned-shell (list "guile" "-L" "./src" "examples/minimal.scm")))
+  (pinned-shell (list "guile" "-L" "./src" "examples/minimal.scm"))
+  ;; The pages are on disk now, and they are the only statement of which
+  ;; classes the browser is handed; prune the release sheet to them.
+  (pinned-shell (list "guile" "-L" "./src"
+                      "resources/olive-css/prune.scm")
+                #:verbose? #t)
+  ;; Keep the checked-in copy the quickstart copies from in step with the sheet
+  ;; the build just proved covers both pages.
+  (cp "dist/olive.min.css" "resources/css/olive.showcase.min.css"
+      #:force? #t #:verbose? #t))
 
 (define (contrast)
   "Check every text pair on the built pages against WCAG AA, in every theme.

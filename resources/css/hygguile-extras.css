@@ -30,6 +30,13 @@
   width: auto;
 }
 
+/* The chip's remove link has to keep the ink of the chip it sits in; Olive
+   generates every palette colour but not the `currentColor' keyword. */
+
+.text-current {
+  color: currentColor;
+}
+
 /* ===== Spinner =====
 
    Only the ring visual lives here; the rotation is Olive's

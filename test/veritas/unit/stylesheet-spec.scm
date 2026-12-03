@@ -1,18 +1,20 @@
 ;; hygguile - a cozy UI framework for Guile Scheme
-;;
-;; SPDX-License-Identifier: MIT
-;; Copyright © Josep Bigorra <jjbigorra@gmail.com>
+;;;
+;;; SPDX-License-Identifier: MIT
+;;; Copyright © Josep Bigorra <jjbigorra@gmail.com>
 
 ;;; Commentary:
 ;;;
 ;;; The stylesheet the showcase and the example read, and whether it is the
 ;;; pruned one.
 ;;;
-;;; `resources/css/olive.showcase.min.css' is generated: `maak olive-css' fetches
-;;; the release stylesheet Olive CSS ships, prunes it to the classes `src',
-;;; `showcase' and `examples' name, and `render-pages' copies it beside the two
-;;; pages.  The framework's own `resources/css/olive.min.css' stays whole -- a
-;;; project that uses hygguile copies that one and serves its own optimized
+;;; `resources/css/olive.showcase.min.css' is generated: `maak render-pages'
+;;; renders the two pages into `dist', prunes the release stylesheet to the
+;;; classes those pages actually carry, and copies the result here.  The
+;;; pruner reads the built pages rather than the source that writes them,
+;;; because a class can be bound to a variable, built with `format' or added by
+;;; a script.  The framework's own `resources/css/olive.min.css' stays whole --
+;;; a project that uses hygguile copies that one and serves its own optimized
 ;;; build of it -- so what this holds is the demo's copy: a file that is checked
 ;;; in, and can therefore be forgotten.
 ;;;
@@ -54,7 +56,13 @@
                (assert-true (defines-class? "flex")
                             #:name "the layout a component is built with")
                (assert-true (defines-class? "text-md")
-                            #:name "and the type it is set in"))))
+                            #:name "and the type it is set in"))
+         (test "it keeps the shades a colour swatch steps through"
+               ;; The markup names `bg-olive-500' and the script rewrites it
+               ;; to the next shade, so the pruner has to add the steps the
+               ;; page never writes.
+               (assert-true (defines-class? "bg-olive-700")
+                            #:name "the next shade of a swatch is there"))))
 
 (define (spec)
   (veritas-run stylesheet-suite))

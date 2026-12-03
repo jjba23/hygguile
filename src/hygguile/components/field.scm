@@ -1188,8 +1188,6 @@ Classes for the field wrapper.
                                                                border-2
                                                                transition-colors
                                                                duration-150
-                                                               focus-within:outline-2
-                                                               focus-within:outline-offset-2
                                                                outline-onyx-500)
                                                              (if dropzone?
                                                                  '(py-8 px-6
@@ -1841,8 +1839,6 @@ prose without this module knowing what it is."
     overflow-hidden
     transition-colors
     duration-150
-    focus-within:outline-2
-    focus-within:outline-offset-2
     outline-onyx-500))
 
 (define bare-input-classes
