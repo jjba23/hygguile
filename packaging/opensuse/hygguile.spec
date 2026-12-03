@@ -86,6 +86,8 @@ VERITAS_TEST_TYPE=unit VERITAS_RUN_BENCHMARKS=false guile -L ./src -L ./test -c 
 %{_libdir}/guile/3.0/site-ccache/hygguile
 
 %changelog
+* Thu Dec 03 2026 Josep Bigorra <jjbigorra@gmail.com> - 2.9.1
+- Prune the demo stylesheet from the pages that render, so the hero, cards, buttons, palette and focus states keep their rules; fail the build when a class the full Olive sheet defines is dropped.
 * Thu Dec 03 2026 Josep Bigorra <jjbigorra@gmail.com> - 2.9.0
 - The showcase and the onboarding example now read a stylesheet pruned to the classes the components and the two demonstrated pages name: `maak olive-css' fetches the pinned Olive CSS release (2.3.0), keeps `resources/css/olive.min.css` whole for the projects that copy it, and writes `resources/css/olive.showcase.min.css` from `src', `showcase' and `examples' -- 12 KB of rules where the two pages used to carry 9 MB -- and `render-pages' puts that copy beside them.  The build refuses to write the sheet while a page asks for an opacity step Olive CSS does not generate, naming the class and the steps there are.
 * Wed Dec 02 2026 Josep Bigorra <jjbigorra@gmail.com> - 2.8.19
