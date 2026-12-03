@@ -294,11 +294,33 @@ asks for verbose output the way it always did."
   "Embed static assets into Scheme code."
   (pinned-shell (list "guile" "-L" "./src" "./scripts/embedder.scm")))
 
+;;; The Olive CSS release this project is painted with.  The stylesheet is
+;;; fetched from that tag rather than from a branch, so the file the components
+;;; are written against is the one the release shipped, and the pruner that
+;;; reads their classes is the same release's.
+(define olive-css-version
+  "2.3.0")
+
+(define (olive-css-stylesheet)
+  "The address of the Olive CSS stylesheet THIS RELEASE ships."
+  (~ "https://raw.githubusercontent.com/jjba23/olive-css/v~a/resources/css/olive.min.css"
+     olive-css-version))
+
 (define (olive-css)
-  "Get latest version of Olive CSS."
-  (curl-download
-   "https://codeberg.org/jjba23/olive-css/raw/branch/trunk/resources/css/olive.min.css"
-   #:output "resources/css/olive.min.css"))
+  "Fetch the Olive CSS release, and prune the sheet the two pages read.
+
+One step, no configuration.  `resources/css/olive.min.css' arrives whole: it is
+the framework's own file, and a project that uses hygguile copies it and serves
+its own optimized build of it.  The copy the showcase and the example link is
+pruned here to the classes `src', `showcase' and `examples' name -- the
+components' SXML and the quoted lists they hand to `mk-class' -- and it is what
+`render-pages' puts beside them: kilobytes rather than four megabytes."
+  (let ((full "/tmp/hygguile.olive.full.css"))
+    (curl-download (olive-css-stylesheet) #:output full)
+    (cp full "resources/css/olive.min.css" #:force? #t #:verbose? #t)
+    (pinned-shell (list "guile" "-L" "./src"
+                        "resources/olive-css/prune.scm")
+                  #:verbose? #t)))
 
 (define (docs)
   "Generate technical API documentation for Hygguile, and render it as HTML.
@@ -359,7 +381,9 @@ beside the page that points at them."
 `build' renders this page too, next to the showcase; reach for this one
 when you are working on the example and want to re-render just it."
   (mkdir-p "dist")
-  (cp "resources/css/olive.min.css" "dist/olive.min.css" #:force? #t #:verbose? #t)
+  ;; The copy the pages read is the pruned one `maak olive-css' writes.
+  (cp "resources/css/olive.showcase.min.css" "dist/olive.min.css"
+      #:force? #t #:verbose? #t)
   (pinned-shell (list "guile" "-L" "./src" "examples/minimal.scm")))
 
 (define (example-server)
@@ -390,7 +414,9 @@ so the example can find resources/css/olive.min.css."
 (define (render-pages)
   "Render every page of the site into dist/."
   (remkdir-p "dist")
-  (cp "resources/css/olive.min.css" "dist/olive.min.css" #:force? #t #:verbose? #t)
+  ;; The copy the pages read is the pruned one `maak olive-css' writes.
+  (cp "resources/css/olive.showcase.min.css" "dist/olive.min.css"
+      #:force? #t #:verbose? #t)
   ;; the showcase's sections live in (showcase ...) modules beside its entry
   ;; script, so the repository root joins the load path
   (pinned-shell (list "guile" "-L" "./src" "-L" "." "showcase.scm"))

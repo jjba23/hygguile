@@ -187,7 +187,7 @@ git clone https://codeberg.org/jjba23/hygguile.git
 cd hygguile
 mkdir -p dist
 guix shell -m manifest.scm -- guile -L ./src examples/minimal.scm
-cp resources/css/olive.min.css dist/olive.min.css
+cp resources/css/olive.showcase.min.css dist/olive.min.css
 python3 -m http.server --directory dist 8000
 # then open http://localhost:8000/example.html
 #+end_src
@@ -268,7 +268,8 @@ A complete, commented version of that page is ~examples/minimal.scm~, and ~maak 
 - ~src/hygguile/components/~ :: one module per family of components (~button~, ~input~, ~card~, ~navigation~, ...). Every procedure documents each key argument in its docstring, and those docstrings are what the API reference is generated from.
 - ~resources/css/hygguile-extras.css~ :: the components that need structure rather than a single utility: ~<progress>~, ~<details>~, the CSS-only tabs, the switch, the modal, the tooltip. Embedded into Scheme by ~maak embed~.
 - ~resources/js/~ :: the small enhancement scripts (theme memory, carousel paging, fly-out menus, notifications, copy buttons, the tray controls, the code-specimen fold), embedded the same way.
-- ~olive.min.css~ :: the utility-class framework hygguile is built on. Ship it as its own cacheable file instead of inlining it.
+- ~olive.min.css~ :: the utility-class framework hygguile is built on, whole. Ship it as its own cacheable file instead of inlining it, or serve your own optimized Olive build.
+- ~olive.showcase.min.css~ :: the same framework, pruned by ~maak olive-css~ to the classes ~src~, ~showcase~ and ~examples~ name. It is what the showcase and the onboarding example read: the two pages that demonstrate hygguile carry a few kilobytes of rules rather than four megabytes.
 - ~showcase.scm~ :: the kitchen sink, and the best place to see a component in a realistic layout. The page itself lives in the ~showcase/~ modules beside it: one file per shelf (~foundations~, ~layout~, ~controls~, ~data~, ~media~, ~navigation~, ~application~, ~overview~), with ~entries.scm~ holding the spine and ~page.scm~ the hero and the tray.
 
 ** 4. Where to look next
@@ -296,7 +297,7 @@ Hygguile is packaged for Guix as ~guile-hygguile~. Guix is the recommended way t
 
 - **Guile 3.0 or newer.** The project is developed and tested with Guile 3.0.11.
 - **~guile-uuid~.** Hygguile uses UUIDs for generated element ids; the Guix package and the project manifest provide it.
-- **~olive.min.css~.** Ship it next to your page, or serve your own optimized Olive build. Hygguile does not inline it.
+- **~olive.min.css~.** Ship it next to your page, or serve your own optimized Olive build. Hygguile does not inline it, and this repository's own two pages are served the pruned copy beside it, ~olive.showcase.min.css~, which ~maak olive-css~ regenerates.
 - **A static file server.** Any server works: ~darkhttpd~, ~python3 -m http.server~, Caddy, nginx, ...
 - **Optional, for development:** ~maak~, ~watchexec~, a Chrome/Chromium binary for the contrast gate, and ~guix~ for the reproducible environment.
 

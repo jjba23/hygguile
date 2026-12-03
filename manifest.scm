@@ -55,7 +55,52 @@ on legible, maintainable tests.  Veritas shuffles tests and runs them
 concurrently by default.")
     (license license:expat)))
 
+;; The showcase and the example are painted with a pruned Olive CSS sheet, so
+;; the framework's library is a build input: `maak olive-css' runs the pruner
+;; from `resources/olive-css/prune.scm'.  The package is defined here rather
+;; than taken from the pinned channel, whose guile-olive-css is 2.0.12: that
+;; release cannot read the classes the components write, which are the quoted
+;; lists `mk-class' takes, and the `scheme' mode that reads them arrived in
+;; 2.3.0.
+(define-public guile-olive-css
+  (package
+    (name "guile-olive-css")
+    (version "2.3.0")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+             (url "https://github.com/jjba23/olive-css.git")
+             (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "04lcr0lgf2nyfgfffahjsq597g3z5gpph724380b3hyf45bmls0s"))))
+    (build-system guile-build-system)
+    (arguments
+     (list
+      #:source-directory "src"
+      #:phases
+      #~(modify-phases %standard-phases
+          (add-before 'build 'install-resources
+            (lambda _
+              (copy-recursively
+               "resources"
+               (string-append #$output "/share/olive-css/resources")))))))
+    (native-inputs (list guile-3.0))
+    (home-page "https://github.com/jjba23/olive-css")
+    (synopsis "Utility-class CSS framework written in Guile Scheme")
+    (description
+     "Olive CSS generates a utility-class stylesheet from S-expressions.  Every
+declaration is a Scheme value rather than a string, the stylesheet is produced
+by the library, and the tree shaker keeps only the rules whose classes appear
+in a directory of sources.  Prebuilt stylesheets for the jointhefreeworld
+projects are installed under share/olive-css/resources/css.")
+    (license license:expat)))
+
 (packages->manifest (list guile-3.0-latest
+                          ;; `maak olive-css' prunes the sheet the showcase and
+                          ;; the example read with this library.
+                          guile-olive-css
                           (specification->package "texinfo")
                           guile-ares-rs
                           guile-uuid
