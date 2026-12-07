@@ -86,6 +86,8 @@ VERITAS_TEST_TYPE=unit VERITAS_RUN_BENCHMARKS=false guile -L ./src -L ./test -c 
 %{_libdir}/guile/3.0/site-ccache/hygguile
 
 %changelog
+* Mon Dec 07 2026 Josep Bigorra <jjbigorra@gmail.com> - 2.10.2
+- A themed colour declaration now carries the property name the stylesheet publishes, so an inline token override lands on a name the page already defines, instead of on one only the caller ever read. The container family gets the spec every other component module already had, and a new integration suite composes a whole page and checks what no single component can keep: one title and one top heading, ids nobody reuses, labels bound to fields that exist, and markup a browser reads as HTML. maak test runs both suites, so both are in the gate and in CI.
 * Mon Dec 07 2026 Josep Bigorra <jjbigorra@gmail.com> - 2.10.1
 - Carry guile-veritas 1.6.8 and Olive CSS 2.3.1 without changing the framework. Veritas' eight releases since 1.6.0 are documentation, CI and channel pins, so the suite runs on the same API with a newer bug-fix line behind it; Olive CSS 2.3.1 alters its README diagram and one escaped at-sign in a docstring, and the stylesheet it ships is byte-identical to 2.3.0's. The suite and the WCAG contrast gate are green on the new pins.
 * Thu Dec 03 2026 Josep Bigorra <jjbigorra@gmail.com> - 2.10.0
