@@ -239,11 +239,15 @@ passes a token to the browser as an inline custom property:
 @item pairs
 A list of two-element lists, @code{(group name)}.
 @item theme
-The theme read by a colour token. Defaults to @code{'light}.
+The theme read by a colour token. Defaults to @code{'light}.  A colour's
+declaration carries the same suffixed name the stylesheet publishes
+(@code{--hg-color-ink-dark}), so an inline override lands on a name the
+page already defines.
 @end table"
   (map (lambda (pair)
          (cons (token-name (car pair)
-                           (cadr pair))
+                           (cadr pair)
+                           #:theme theme)
                (token-value (car pair)
                             (cadr pair)
                             #:theme theme)))
