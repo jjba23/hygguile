@@ -29,7 +29,7 @@
 (define-public guile-veritas
   (package
     (name "guile-veritas")
-    (version "1.6.0")
+    (version "1.6.8")
     (source
      (origin
        (method git-fetch)
@@ -38,7 +38,7 @@
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "1lb80y2dks68a2jlr5xix9m8pyqnzwiqiaynbl05p463xxhzs0v7"))))
+        (base32 "0xkg1nc30d4qr741i06dchyjym44add1zwgmbmx9zx7gr0kznj8s"))))
     (build-system guile-build-system)
     (arguments
      (list
@@ -60,12 +60,12 @@ concurrently by default.")
 ;; from `resources/olive-css/prune.scm' over the pages it just rendered.  The
 ;; package is defined here rather than taken from the pinned channel, whose
 ;; guile-olive-css is 2.0.12: the stylesheet the components are written against
-;; is the one this release (2.3.0) ships, and the pruner that reads the pages is
+;; is the one this release (2.3.1) ships, and the pruner that reads the pages is
 ;; that same release's.
 (define-public guile-olive-css
   (package
     (name "guile-olive-css")
-    (version "2.3.0")
+    (version "2.3.1")
     (source
      (origin
        (method git-fetch)
@@ -74,7 +74,7 @@ concurrently by default.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "04lcr0lgf2nyfgfffahjsq597g3z5gpph724380b3hyf45bmls0s"))))
+        (base32 "12sbbi21kpnxn6pdsdxx2cch3ihs8bz89p8h4x2b56vpls2irj1j"))))
     (build-system guile-build-system)
     (arguments
      (list

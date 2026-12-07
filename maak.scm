@@ -332,7 +332,7 @@ This needs a `tsc' on $PATH.  It is a development check rather than part of
 ;;; are written against is the one the release shipped, and the pruner that
 ;;; reads their classes is the same release's.
 (define olive-css-version
-  "2.3.0")
+  "2.3.1")
 
 (define (olive-css-stylesheet)
   "The address of the Olive CSS stylesheet THIS RELEASE ships."
