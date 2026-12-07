@@ -86,6 +86,8 @@ VERITAS_TEST_TYPE=unit VERITAS_RUN_BENCHMARKS=false guile -L ./src -L ./test -c 
 %{_libdir}/guile/3.0/site-ccache/hygguile
 
 %changelog
+* Mon Dec 07 2026 Josep Bigorra <jjbigorra@gmail.com> - 2.10.3
+- Pin Guix master and the channel that carries jointhefreeworld 2.0.14, and relock the flake inputs.
 * Mon Dec 07 2026 Josep Bigorra <jjbigorra@gmail.com> - 2.10.2
 - A themed colour declaration now carries the property name the stylesheet publishes, so an inline token override lands on a name the page already defines, instead of on one only the caller ever read. The container family gets the spec every other component module already had, and a new integration suite composes a whole page and checks what no single component can keep: one title and one top heading, ids nobody reuses, labels bound to fields that exist, and markup a browser reads as HTML. maak test runs both suites, so both are in the gate and in CI.
 * Mon Dec 07 2026 Josep Bigorra <jjbigorra@gmail.com> - 2.10.1

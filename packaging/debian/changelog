@@ -1,3 +1,9 @@
+hygguile (2.10.3-1) unstable; urgency=medium
+
+  * Pin Guix master and the channel that carries jointhefreeworld 2.0.14, and relock the flake inputs.
+
+ -- Josep Bigorra <jjbigorra@gmail.com>  Mon, 07 Dec 2026 17:41:07 +0100
+
 hygguile (2.10.2-1) unstable; urgency=medium
 
   * A themed colour declaration now carries the property name the stylesheet publishes, so an inline token override lands on a name the page already defines, instead of on one only the caller ever read. The container family gets the spec every other component module already had, and a new integration suite composes a whole page and checks what no single component can keep: one title and one top heading, ids nobody reuses, labels bound to fields that exist, and markup a browser reads as HTML. maak test runs both suites, so both are in the gate and in CI.
