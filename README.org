@@ -1391,7 +1391,7 @@ The repository is driven by [[https://github.com/jjba23/maak][maak]]. ~maak --li
 The version is written by hand in one place: ~hygguile-version~ in [[file:src/hygguile/version.scm][src/hygguile/version.scm]], which is what a page prints in its own footer and what ~maak version~ prints in a terminal:
 
 #+begin_example
-hygguile 2.10.0
+hygguile 2.10.1
 License: MIT
 Homepage: https://hygguile.jointhefreeworld.org
 #+end_example

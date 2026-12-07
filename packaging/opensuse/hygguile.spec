@@ -86,6 +86,8 @@ VERITAS_TEST_TYPE=unit VERITAS_RUN_BENCHMARKS=false guile -L ./src -L ./test -c 
 %{_libdir}/guile/3.0/site-ccache/hygguile
 
 %changelog
+* Mon Dec 07 2026 Josep Bigorra <jjbigorra@gmail.com> - 2.10.1
+- Carry guile-veritas 1.6.8 and Olive CSS 2.3.1 without changing the framework. Veritas' eight releases since 1.6.0 are documentation, CI and channel pins, so the suite runs on the same API with a newer bug-fix line behind it; Olive CSS 2.3.1 alters its README diagram and one escaped at-sign in a docstring, and the stylesheet it ships is byte-identical to 2.3.0's. The suite and the WCAG contrast gate are green on the new pins.
 * Thu Dec 03 2026 Josep Bigorra <jjbigorra@gmail.com> - 2.10.0
 - The browser enhancement scripts are TypeScript in src/js and compile with esbuild into the checked-in resources/js; maak embed and maak build compile them first, maak typecheck checks them, and the suite refuses a compiled file that has drifted.
 * Thu Dec 03 2026 Josep Bigorra <jjbigorra@gmail.com> - 2.9.3
