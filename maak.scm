@@ -428,9 +428,18 @@ so the example can find resources/css/olive.min.css."
   (pinned-shell (list "guile" "-L" "./src" "examples/sortable-table.scm")))
 
 (define (test)
-  "Run project's tests."
-  (pinned-shell (list "guile" "-L" "./src" "-L" "./test"
-                      "-c" "'((@ (veritas runner) run-tests))'")))
+  "Run project's tests: the unit suite, then the integration one.
+
+Veritas reads the type to run from VERITAS_TEST_TYPE and discovers the files
+under `test/veritas/TYPE', so the two suites are two runs of this same task.
+Both run here rather than in a pipeline only, because a test that nothing runs
+is a test that has already failed."
+  (for-each (lambda (type)
+              (pinned-shell (list "guile" "-L" "./src" "-L" "./test"
+                                  "-c" "'((@ (veritas runner) run-tests))'")
+                            #:env (list (format #f "VERITAS_TEST_TYPE=~a"
+                                                type))))
+            '(unit integration)))
 
 (define (kill-server)
   "Kill any running HTTP server in the same port."

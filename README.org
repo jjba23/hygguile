@@ -1367,7 +1367,7 @@ The repository is driven by [[https://github.com/jjba23/maak][maak]]. ~maak --li
 
 | task                         | what it does                                                                                                                                         |
 |------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------|
-| ~maak test~                  | runs the [[https://github.com/jjba23/veritas][veritas]] unit suite (component SXML shapes, the abstraction helpers, the serializer)                                                         |
+| ~maak test~                  | runs the [[https://github.com/jjba23/veritas][veritas]] unit suite (component SXML shapes, the abstraction helpers, the serializer), then the integration suite (a whole page: one title, one landmark, unique ids, labels that point at fields that exist) |
 | ~maak build~                 | renders ~showcase.scm~ and ~examples/minimal.scm~ into ~dist/~, prunes ~olive.min.css~ to the classes those pages carry, then runs the contrast gate |
 | ~maak contrast~              | re-checks every text pair on the built pages in every theme and exits non-zero when one is below WCAG AA (needs a Chrome or Chromium binary)         |
 | ~maak example~               | renders ~examples/minimal.scm~ into ~dist/example.html~ on its own                                                                                   |
@@ -1440,13 +1440,14 @@ Contributions are warmly welcome -- code, documentation, bug reports, design fee
 
 #+begin_src sh
 maak validate   # format, compile and test
-maak test       # unit suite (component SXML shapes, helpers, serializer)
+maak test       # unit suite, then the integration suite
 maak build      # render showcase + example, then run the WCAG contrast gate
 maak docs       # regenerate the API reference
 #+end_src
 
 - Run ~maak fmt~ before committing; the project is formatted with ~guix style~.
 - Add or update a unit spec in ~test/veritas/unit/~ when you change a component.
+- Add an integration spec in ~test/veritas/integration/~ when the invariant is one no single component can keep: ids that stay unique across the page, labels that point at fields that exist, markup a browser reads as HTML. ~maak test~ runs both suites, so a spec there is a spec that runs.
 - If you touch CSS or a browser script, edit ~resources/css/~ or ~src/js/*.ts~ and run ~maak embed~: it compiles the TypeScript, then keeps the Scheme-embedded copies in step. ~maak typecheck~ checks the types when a ~tsc~ is on ~$PATH~.
 - Keep docstrings in Texinfo: escape literal ~@~ as ~@@~ inside examples.
 - For a large change, open an issue first so we can agree on the shape.
