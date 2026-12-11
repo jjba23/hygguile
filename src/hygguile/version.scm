@@ -29,7 +29,7 @@
                              hygguile-version-string print-version))
 
 (define hygguile-version
-  "2.10.4")
+  "2.10.5")
 
 (define hygguile-homepage
   "https://hygguile.jointhefreeworld.org")
