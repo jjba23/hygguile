@@ -10,7 +10,7 @@
 #+attr_html: :width 160 :alt Hygguile logo
 [[file:logo.svg]]
 
-- 📖 *API reference:* [[https://jointhefreeworld.org/api-docs/hygguile/index.html][Hygguile API reference]]
+- ???? *API reference:* [[https://jointhefreeworld.org/api-docs/hygguile/index.html][Hygguile API reference]]
 
 #+begin_quote
 *Cozy and professional user-interfaces for everyone.*
@@ -109,7 +109,7 @@ The [[https://hygguile.jointhefreeworld.org/][showcase]] is the kitchen sink: ev
 :END:
 *GNU Guix* is the functional package manager this project is developed with: a build is a pure function of its inputs, so the same recipe gives the same result everywhere, and an upgrade that goes wrong can be rolled back.
 
-The jointhefreeworld channel carries ~guile-hygguile~ at 2.7.4, so a checkout of the channel is enough — no package definition to write:
+The jointhefreeworld channel carries ~guile-hygguile~ at 2.7.4, so a checkout of the channel is enough ??? no package definition to write:
 
 #+begin_src shell
 git clone https://github.com/jjba23/guix-jointhefreeworld.git
@@ -779,10 +779,10 @@ group and its choices rather than one label it cannot point at.
                 #:autocomplete "current-password" #:required #t)
 
 (input-group #:label "Price" #:name "price" #:type 'number
-             #:prefix "€" #:suffix "/ month")
+             #:prefix "???" #:suffix "/ month")
 
 (slider #:label "Warmth" #:name "warmth"
-        #:value 21 #:min 16 #:max 26 #:unit " °C")
+        #:value 21 #:min 16 #:max 26 #:unit " ??C")
 
 (rating #:label "How was your stay?" #:name "score" #:value 4)
 
@@ -974,7 +974,7 @@ itself. ~locale~ wraps a region with its language and direction, and ~bdi~ /
 ~bdo~ handle the inline cases.
 
 #+begin_src scheme
-(locale (list (p "مرحبا")) #:lang "ar" #:dir 'rtl)
+(locale (list (p "??????????")) #:lang "ar" #:dir 'rtl)
 (p (list "Signed in as " (bdi "@ada")))
 #+end_src
 
@@ -1177,9 +1177,9 @@ The attribute is written from the value the options were built with, and the two
 ;; the same row, and that is the row the page states
 (select #:label "Language:"
         #:name 'user-lang
-        #:options (list (glyph-option #:value 'en_US #:glyph "🇬🇧" #:content "English"
+        #:options (list (glyph-option #:value 'en_US #:glyph "????????" #:content "English"
                                      #:selected-value "en_US")
-                        (glyph-option #:value 'nl_NL #:glyph "🇳🇱" #:content "Nederlands"
+                        (glyph-option #:value 'nl_NL #:glyph "????????" #:content "Nederlands"
                                      #:selected-value "en_US")))
 #+end_src
 
@@ -1198,9 +1198,9 @@ A long menu reads as a handful of headings rather than one run of rows once its 
                                  #:options (list (option #:value "en_US" #:content "English (US)"
                                                  #:selected-value "en_US")))
                         (optgroup #:label "Europe"
-                                 #:options (list (glyph-option #:value "nl_NL" #:glyph "🇳🇱" #:content "Nederlands"
+                                 #:options (list (glyph-option #:value "nl_NL" #:glyph "????????" #:content "Nederlands"
                                                                #:selected-value "en_US")
-                                                 (glyph-option #:value "es_ES" #:glyph "🇪🇸" #:content "Español"
+                                                 (glyph-option #:value "es_ES" #:glyph "????????" #:content "Espa??ol"
                                                                #:selected-value "en_US")))))
 #+end_src
 
@@ -1391,7 +1391,7 @@ The repository is driven by [[https://github.com/jjba23/maak][maak]]. ~maak --li
 The version is written by hand in one place: ~hygguile-version~ in [[file:src/hygguile/version.scm][src/hygguile/version.scm]], which is what a page prints in its own footer and what ~maak version~ prints in a terminal:
 
 #+begin_example
-hygguile 2.10.3
+hygguile 2.10.4
 License: MIT
 Homepage: https://hygguile.jointhefreeworld.org
 #+end_example
@@ -1636,4 +1636,4 @@ Hygguile and all of its source code are free software, licensed under the **MIT 
 
 The showcase site, documentation and examples -- including this document -- are licensed under the **MIT License** too, so there is one license to read rather than two.
 
-If Hygguile helps you build something, consider [[https://bmc.link/jjbigorra][buying me a cup of coffee ☕]] so the project can keep moving. More importantly: build something cozy, and tell me about it.
+If Hygguile helps you build something, consider [[https://bmc.link/jjbigorra][buying me a cup of coffee ???]] so the project can keep moving. More importantly: build something cozy, and tell me about it.

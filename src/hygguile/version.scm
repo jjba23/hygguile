@@ -1,7 +1,7 @@
 ;; hygguile - cozy and professional user-interfaces for everyone
 ;;
 ;; SPDX-License-Identifier: MIT
-;; Copyright © Josep Bigorra <jjbigorra@gmail.com>
+;; Copyright ?? Josep Bigorra <jjbigorra@gmail.com>
 
 ;;; Commentary:
 ;;
@@ -29,7 +29,7 @@
                              hygguile-version-string print-version))
 
 (define hygguile-version
-  "2.10.3")
+  "2.10.4")
 
 (define hygguile-homepage
   "https://hygguile.jointhefreeworld.org")
